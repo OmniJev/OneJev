@@ -26,7 +26,8 @@ OneJev คือโมเดลตัดสินใจแบบ System One ท�
 
 ## 🔥 ข่าว
 
-- 🔥 **2026-10-17** เราเปิดตัว OneJev 1.6 บน [Hugging Face](https://huggingface.co/collections/OmniJev/onejev16) และ [ModelScope](https://modelscope.ai/organization/OmniJev) ลองใช้งานได้เลย
+- 🔥 **2026-11-26** เราเปิดตัว [OneJev 1.7g-31B](https://huggingface.co/collections/OmniJev/onejev17) ที่สร้างบน Gemma 4 31B พร้อมไฟล์ GGUF สำหรับ llama.cpp ลองใช้งานได้เลย
+- **2026-10-17** เราเปิดตัว OneJev 1.6 บน [Hugging Face](https://huggingface.co/collections/OmniJev/onejev16) และ [ModelScope](https://modelscope.ai/organization/OmniJev) ลองใช้งานได้เลย
 - **2026-10-13** เราเปิดตัว [OneJev 1.5](https://huggingface.co/collections/OmniJev/onejev15) ลองใช้งานได้เลย
 - **2026-09-28** เราเปิดเดโมออนไลน์แล้ว 👉 [คลิกที่นี่](https://huggingface.co/spaces/BradNLP/OneJev)
 - **2026-09-27** เราเปิดตัว [OneJev](https://huggingface.co/collections/OmniJev/onejev) และ [ชุดข้อมูล OneJev](https://huggingface.co/datasets/OmniJev/OneJev-Data)

@@ -26,7 +26,8 @@ OneJev는 [Qwen](https://huggingface.co/Qwen) 기반의 멀티모달 System One 
 
 ## 🔥 소식
 
-- 🔥 **2026-10-17** [Hugging Face](https://huggingface.co/collections/OmniJev/onejev16)와 [ModelScope](https://modelscope.ai/organization/OmniJev)에 OneJev 1.6을 공개했습니다. 사용해 보세요.
+- 🔥 **2026-11-26** Gemma 4 31B 기반의 [OneJev 1.7g-31B](https://huggingface.co/collections/OmniJev/onejev17)를 llama.cpp용 GGUF 파일과 함께 공개했습니다. 사용해 보세요.
+- **2026-10-17** [Hugging Face](https://huggingface.co/collections/OmniJev/onejev16)와 [ModelScope](https://modelscope.ai/organization/OmniJev)에 OneJev 1.6을 공개했습니다. 사용해 보세요.
 - **2026-10-13** [OneJev 1.5](https://huggingface.co/collections/OmniJev/onejev15)를 공개했습니다. 사용해 보세요.
 - **2026-09-28** 온라인 데모를 공개했습니다. 👉 [바로 가기](https://huggingface.co/spaces/BradNLP/OneJev)
 - **2026-09-27** [OneJev](https://huggingface.co/collections/OmniJev/onejev)와 [OneJev 데이터셋](https://huggingface.co/datasets/OmniJev/OneJev-Data)을 공개했습니다.

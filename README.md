@@ -27,7 +27,8 @@ typed questions about screenshots, photos, videos and text in a single forward p
 
 ## 🔥 News
 
-- 🔥 **2026-10-17** We released OneJev 1.6 on [Hugging Face](https://huggingface.co/collections/OmniJev/onejev16) and [ModelScope](https://modelscope.ai/organization/OmniJev). Welcome to have a try.
+- 🔥 **2026-11-26** We released [OneJev 1.7g-31B](https://huggingface.co/collections/OmniJev/onejev17), built on Gemma 4 31B, with GGUF files for llama.cpp. Welcome to have a try.
+- **2026-10-17** We released OneJev 1.6 on [Hugging Face](https://huggingface.co/collections/OmniJev/onejev16) and [ModelScope](https://modelscope.ai/organization/OmniJev). Welcome to have a try.
 - **2026-10-13** We released [OneJev 1.5](https://huggingface.co/collections/OmniJev/onejev15). Welcome to have a try.
 - **2026-09-28** We released the online demo, 👉 [Click me](https://huggingface.co/spaces/BradNLP/OneJev).
 - **2026-09-27** We released [OneJev](https://huggingface.co/collections/OmniJev/onejev) and the [OneJev dataset](https://huggingface.co/datasets/OmniJev/OneJev-Data).

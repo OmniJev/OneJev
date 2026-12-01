@@ -26,7 +26,8 @@ OneJev, [Qwen](https://huggingface.co/Qwen) tabanlı çok modlu bir System One k
 
 ## 🔥 Haberler
 
-- 🔥 **2026-10-17** OneJev 1.6'yı [Hugging Face](https://huggingface.co/collections/OmniJev/onejev16) ve [ModelScope](https://modelscope.ai/organization/OmniJev) üzerinde yayınladık. Denemenizi bekliyoruz.
+- 🔥 **2026-11-26** Gemma 4 31B üzerine kurulu [OneJev 1.7g-31B](https://huggingface.co/collections/OmniJev/onejev17)'yi, llama.cpp için GGUF dosyalarıyla birlikte yayınladık. Denemenizi bekliyoruz.
+- **2026-10-17** OneJev 1.6'yı [Hugging Face](https://huggingface.co/collections/OmniJev/onejev16) ve [ModelScope](https://modelscope.ai/organization/OmniJev) üzerinde yayınladık. Denemenizi bekliyoruz.
 - **2026-10-13** [OneJev 1.5](https://huggingface.co/collections/OmniJev/onejev15)'i yayınladık. Denemenizi bekliyoruz.
 - **2026-09-28** Çevrimiçi demoyu yayınladık, 👉 [Buraya tıklayın](https://huggingface.co/spaces/BradNLP/OneJev).
 - **2026-09-27** [OneJev](https://huggingface.co/collections/OmniJev/onejev)'i ve [OneJev veri setini](https://huggingface.co/datasets/OmniJev/OneJev-Data) yayınladık.
