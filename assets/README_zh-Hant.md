@@ -92,16 +92,17 @@ qev serve --gguf mradermacher/OneJev1.6-0.8B-GGUF:Q8_0 --port 8000
 
 ### 選項 C：Docker
 
-儲存庫附帶 Compose 堆疊，會自動偵測硬體並啟動一種後端。llama.cpp 設定第一次啟動時會下載 `mradermacher/OneJev1.6-0.8B-GGUF:Q8_0`；要換尺寸或量化，請在 `docker/.env` 中設定 `QEV_GGUF`。
+適用於 NVIDIA GPU，主機只需裝好驅動程式。[Flide 映像檔](https://hub.docker.com/r/omnijev/flide)第一次啟動時會把模型下載到你的 Hugging Face 快取。
 
 ```bash
-cp docker/.env.example docker/.env   # 受限/私有儲存庫請設定 HF_TOKEN
-./docker/start.sh                    # 自動偵測（Windows：.\docker\start.ps1）
-./docker/start.sh logs               # 追蹤日誌
-./docker/start.sh down               # 停止所有 profile
+mkdir -p ~/.cache/huggingface
+docker run --gpus all -p 8000:8000 \
+  --user $(id -u):$(id -g) \
+  -v ~/.cache/huggingface:/data/hf \
+  omnijev/flide serve --model OmniJev/OneJev1.6-0.8B
 ```
 
-用 `./docker/start.sh <torch|rocm|vulkan|gguf|gguf-rocm|cpu>` 強制指定後端（加 `--build` 重新建置）。所有設定都在 :8000 提供 API 和 Playground 介面。Windows 上僅支援 `torch`（NVIDIA）和 `cpu`。
+NVIDIA 驅動程式較舊時請用 `cu126` 標籤。AMD GPU 和 Apptainer 的用法請見 [Flide 安裝文件](https://docs.flide.org/install/#docker)。
 
 ### 發送請求
 

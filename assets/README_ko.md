@@ -92,16 +92,17 @@ qev serve --gguf mradermacher/OneJev1.6-0.8B-GGUF:Q8_0 --port 8000
 
 ### 옵션 C: Docker
 
-저장소에 포함된 Compose 스택이 하드웨어를 감지해 백엔드 하나를 시작합니다. llama.cpp 프로필은 처음 시작할 때 `mradermacher/OneJev1.6-0.8B-GGUF:Q8_0`을 내려받습니다. 다른 크기나 양자화를 쓰려면 `docker/.env`에서 `QEV_GGUF`를 설정하세요.
+NVIDIA GPU용입니다. 호스트에는 드라이버만 있으면 됩니다. [Flide 이미지](https://hub.docker.com/r/omnijev/flide)는 처음 시작할 때 모델을 Hugging Face 캐시에 내려받습니다.
 
 ```bash
-cp docker/.env.example docker/.env   # gated/비공개 저장소는 HF_TOKEN 설정
-./docker/start.sh                    # 자동 감지 (Windows: .\docker\start.ps1)
-./docker/start.sh logs               # 로그 보기
-./docker/start.sh down               # 모든 프로필 중지
+mkdir -p ~/.cache/huggingface
+docker run --gpus all -p 8000:8000 \
+  --user $(id -u):$(id -g) \
+  -v ~/.cache/huggingface:/data/hf \
+  omnijev/flide serve --model OmniJev/OneJev1.6-0.8B
 ```
 
-`./docker/start.sh <torch|rocm|vulkan|gguf|gguf-rocm|cpu>`로 백엔드를 직접 지정할 수 있습니다 (다시 빌드하려면 `--build` 추가). 모든 프로필이 :8000에서 API와 Playground를 제공합니다. Windows에서는 `torch` (NVIDIA)와 `cpu`만 사용할 수 있습니다.
+NVIDIA 드라이버가 오래되었다면 `cu126` 태그를 쓰세요. AMD GPU와 Apptainer 사용법은 [Flide 설치 가이드](https://docs.flide.org/install/#docker)를 참고하세요.
 
 ### 요청 보내기
 

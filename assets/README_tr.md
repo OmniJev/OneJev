@@ -92,16 +92,17 @@ qev serve --gguf mradermacher/OneJev1.6-0.8B-GGUF:Q8_0 --port 8000
 
 ### Seçenek C: Docker
 
-Depoda, donanımınızı algılayıp tek bir arka uç başlatan bir Compose yığını bulunur. llama.cpp profilleri ilk açılışta `mradermacher/OneJev1.6-0.8B-GGUF:Q8_0` dosyasını indirir; başka bir boyut ya da nicemleme için `docker/.env` içinde `QEV_GGUF` değerini ayarlayın.
+NVIDIA GPU'lar içindir; ana makinede yalnızca sürücü gerekir. [Flide imajı](https://hub.docker.com/r/omnijev/flide) modeli ilk açılışta Hugging Face önbelleğinize indirir.
 
 ```bash
-cp docker/.env.example docker/.env   # erişimi kısıtlı/özel depolar için HF_TOKEN ayarlayın
-./docker/start.sh                    # otomatik algılama (Windows: .\docker\start.ps1)
-./docker/start.sh logs               # günlükleri izle
-./docker/start.sh down               # tüm profilleri durdur
+mkdir -p ~/.cache/huggingface
+docker run --gpus all -p 8000:8000 \
+  --user $(id -u):$(id -g) \
+  -v ~/.cache/huggingface:/data/hf \
+  omnijev/flide serve --model OmniJev/OneJev1.6-0.8B
 ```
 
-Arka ucu `./docker/start.sh <torch|rocm|vulkan|gguf|gguf-rocm|cpu>` ile zorlayabilirsiniz (yeniden derlemek için `--build` ekleyin). Her profil API'yi ve Playground'u :8000 üzerinde sunar. Windows'ta yalnızca `torch` (NVIDIA) ve `cpu` kullanılabilir.
+Eski NVIDIA sürücülerinde `cu126` etiketini kullanın. AMD GPU'lar ve Apptainer için [Flide kurulum kılavuzuna](https://docs.flide.org/install/#docker) bakın.
 
 ### İstek gönderme
 

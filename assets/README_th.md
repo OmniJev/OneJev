@@ -92,16 +92,17 @@ qev serve --gguf mradermacher/OneJev1.6-0.8B-GGUF:Q8_0 --port 8000
 
 ### ตัวเลือก C: Docker
 
-รีโปมี Compose stack ที่ตรวจจับฮาร์ดแวร์ของคุณแล้วเปิดแบ็กเอนด์ให้หนึ่งตัว โปรไฟล์ llama.cpp จะดาวน์โหลด `mradermacher/OneJev1.6-0.8B-GGUF:Q8_0` ตอนเริ่มครั้งแรก ถ้าต้องการขนาดหรือการควอนไทซ์แบบอื่น ให้ตั้งค่า `QEV_GGUF` ใน `docker/.env`
+สำหรับ GPU ของ NVIDIA เครื่องโฮสต์ต้องมีแค่ไดรเวอร์ [อิมเมจ Flide](https://hub.docker.com/r/omnijev/flide) จะดาวน์โหลดโมเดลลงในแคช Hugging Face ของคุณตอนเริ่มครั้งแรก
 
 ```bash
-cp docker/.env.example docker/.env   # ตั้ง HF_TOKEN สำหรับรีโปที่จำกัดสิทธิ์/ส่วนตัว
-./docker/start.sh                    # ตรวจจับอัตโนมัติ (Windows: .\docker\start.ps1)
-./docker/start.sh logs               # ดูล็อก
-./docker/start.sh down               # หยุดทุกโปรไฟล์
+mkdir -p ~/.cache/huggingface
+docker run --gpus all -p 8000:8000 \
+  --user $(id -u):$(id -g) \
+  -v ~/.cache/huggingface:/data/hf \
+  omnijev/flide serve --model OmniJev/OneJev1.6-0.8B
 ```
 
-บังคับเลือกแบ็กเอนด์ได้ด้วย `./docker/start.sh <torch|rocm|vulkan|gguf|gguf-rocm|cpu>` (เพิ่ม `--build` เพื่อบิลด์ใหม่) ทุกโปรไฟล์ให้บริการ API และ Playground ที่ :8000 บน Windows ใช้ได้เฉพาะ `torch` (NVIDIA) และ `cpu`
+ถ้าไดรเวอร์ NVIDIA เป็นรุ่นเก่า ให้ใช้แท็ก `cu126` วิธีใช้กับ GPU ของ AMD และ Apptainer ดูได้ที่ [คู่มือติดตั้ง Flide](https://docs.flide.org/install/#docker)
 
 ### ส่งคำขอ
 
