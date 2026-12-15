@@ -18,7 +18,7 @@ from fontTools.ttLib import TTFont
 
 API = "https://huggingface.co/api/models"
 OWNER = "OmniJev"
-FAMILY = "OmniJev/OneJev"
+FAMILY = ("OmniJev/OneJev", "OmniJev/Seligo")
 KINDS = ("quantized",)
 LEDGER = "assets/downloads.csv"
 FONT = "https://cdn.jsdelivr.net/npm/chart.xkcd@2.0.12/dist/chart.xkcd.min.js"
