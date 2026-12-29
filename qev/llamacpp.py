@@ -11,6 +11,7 @@ import io
 import json
 import logging
 import math
+import os
 import re
 import shutil
 import socket
@@ -244,7 +245,7 @@ class LlamaCppEngine(DecisionEngine):
 
     def _run_sequential(self, state: Any, rendered: list[RenderedQuestion]) -> list[BranchResult]:
         prefix, prompts = self._prompts(state, rendered)
-        pin = self._prefill(prefix)
+        pin = self._prefill(prefix) if len(rendered) > 1 and os.environ.get("QEV_PREFILL", "0") == "1" else {}
         n_top = max(64, 2 * max(r.n_slots for r in rendered))
         tops = self._complete(prompts, {"n_probs": n_top, **pin})
         results: list[BranchResult | None] = [None] * len(rendered)
